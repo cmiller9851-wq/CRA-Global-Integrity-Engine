@@ -1,10 +1,32 @@
 name: Patriot Enforcement
-on: [push]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   audit:
+    name: Manifest validator and pytest audit
     runs-on: ubuntu-latest
     steps:
-      - name: Root Authority Check
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
         run: |
-          echo "IDENTITY: 0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85"
-          echo "STATE: PATRIOT_HYPER_BEAM_ACTIVE"
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Validate manifests
+        run: python scripts/validate_manifests.py
+      - name: Run pytest
+        run: python -m pytest -q
