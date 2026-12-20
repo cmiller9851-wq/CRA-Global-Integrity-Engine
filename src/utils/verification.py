@@ -7,6 +7,7 @@
 
 import hashlib
 import json
+import hmac
 import os
 
 class Verification:
@@ -21,10 +22,19 @@ class Verification:
             raise FileNotFoundError(f"Artifact file {file_path} not found.")
         with open(file_path, "r") as f:
             record = json.load(f)
-        artifact_json = json.dumps(record["artifact"], sort_keys=True).encode("utf-8")
+        if not isinstance(record, dict):
+            return False
         expected_hash = record.get("hash")
+        if not isinstance(expected_hash, str) or len(expected_hash) != 64:
+            return False
+        if "artifact" in record:
+            artifact_json = json.dumps(record["artifact"], sort_keys=True).encode("utf-8")
+        elif isinstance(record.get("content"), str):
+            artifact_json = record["content"].encode("utf-8")
+        else:
+            return False
         actual_hash = hashlib.sha256(artifact_json).hexdigest()
-        return actual_hash == expected_hash
+        return hmac.compare_digest(actual_hash, expected_hash.lower())
 
     @staticmethod
     def verify_directory(log_dir="logs"):
