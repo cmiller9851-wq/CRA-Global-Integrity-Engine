@@ -1,11 +1,3 @@
-# CRA Global Integrity Engine - Dependencies
-# Copyright 2025 Cory Miller
-# Licensed under the Apache License, Version 2.0
-
-# Core utilities
-hashlib
-datetime
-
-# Optional for Jupyter examples
-jupyter
-ipykernel
+# Runtime stdlib-only; hashlib/datetime are not pip packages.
+pytest>=7.0
+# Optional Jupyter separately: jupyter, ipykernel

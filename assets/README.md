@@ -23,6 +23,6 @@ These assets improve understanding and adoption by:
 Reference images in Markdown:
 
 ```markdown
-![CRA Architecture](assets/cra_architecture.png)
+CRA Architecture (architecture image not in repo)
 
 Files in this folder are optional but recommended for clarity and external verifiability.
